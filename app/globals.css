@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* warm-cream-ink palette — cream/bone + dark ink + bronze accent */
+  --background: oklch(0.97 0.012 60);
+  --foreground: oklch(0.13 0.02 40);
+  --accent: oklch(0.52 0.1 55);
+  --accent-light: oklch(0.65 0.08 55);
+  --muted: oklch(0.50 0.015 45);
+  --border: oklch(0.84 0.018 55);
+  --surface: oklch(0.99 0.006 60);
+  --surface-warm: oklch(0.93 0.022 60);
+  --ink-dark: oklch(0.18 0.02 40);
+  --ink-dark-text: oklch(0.92 0.012 55);
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
